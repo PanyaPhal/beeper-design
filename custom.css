@@ -1,0 +1,1767 @@
+/*
+================================================================================
+# Beeper Desktop — Swiss Monochrome Theme
+================================================================================
+Injected into Beeper Desktop as <style id="custom-css">.
+To apply changes: open the command bar (Ctrl/Cmd + K) and run "Reload custom CSS".
+To inspect DOM:   open the command bar (Ctrl/Cmd + K) and run "open console".
+
+Design Philosophy:
+  Less decoration, sharper hierarchy, JetBrains Mono typography, strict
+  black-and-white palette, minimal hairlines, and zero colorful accents.
+================================================================================
+*/
+
+
+/* ============================================================================
+   1. MONOCHROME PALETTE & DESIGN TOKENS
+   ============================================================================ */
+
+:root,
+:root[data-theme="dark"],
+:root[data-theme="light"],
+body,
+body.theme-monochrome,
+body.theme-rich,
+body.no-transparency,
+body.reduce-transparency {
+  /* --- Core Monochrome Palette -------------------------------------------- */
+  --mono-bg-main: #000000;
+  --mono-bg-sidebar: #111111;
+  --mono-bg-chatlist: #151515;
+  --mono-bg-hover: #222222;
+  --mono-bg-selected: #292929;
+  --mono-bg-bubble-in: #1a1a1a;
+  --mono-bg-bubble-out: #2e2e2e;
+  --mono-bg-code: #111111;
+
+  --mono-text-primary: #ffffff;
+  --mono-text-secondary: #a0a0a0;
+  --mono-text-muted: #707070;
+
+  --mono-border: #303030;
+  --mono-border-subtle: #222222;
+  --mono-icon: #d9d9d9;
+  --mono-active: #ffffff;
+
+  --mono-scrollbar-track: #0a0a0a;
+  --mono-scrollbar-thumb: #383838;
+  --mono-scrollbar-thumb-hover: #5c5c5c;
+
+  --mono-transition-fast: 120ms ease;
+
+  /* --- Typography Tokens -------------------------------------------------- */
+  --mono-font: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Monaco,
+    "Cascadia Mono", Consolas, "Liberation Mono", "Courier New", monospace,
+    "Apple Color Emoji", Twemoji, "Segoe UI Emoji", "Segoe UI Symbol",
+    "Noto Color Emoji";
+
+  --font-family: var(--mono-font);
+  --font-family-mono: var(--mono-font);
+  --semantic-typo-family-primary: "JetBrains Mono";
+  --semantic-typo-family-special: "JetBrains Mono";
+
+  --font-weight-regular: 400;
+  --font-weight-emphasized: 600;
+  --semantic-typo-style-regular: 400;
+  --semantic-typo-style-strong: 500;
+  --semantic-typo-style-strong-bold: 600;
+  --semantic-typo-style-label: 600;
+
+  /* --- Frame & Structural Tokens ------------------------------------------ */
+  --frame-gap: 0px;
+  --frame-gap-double: 0px;
+  --frame-radius: 0px;
+  --frame-hairline: none;
+  --subwindow-frame-gap: 0px;
+  --subwindow-frame-radius: 0px;
+  --subwindow-frame-hairline: none;
+  --divider-height: 1px;
+  --divider-opacity: 1;
+
+  /* --- Shell & Panel Surface Overrides ------------------------------------ */
+  --left-pane-bg: var(--mono-bg-sidebar);
+  --transparency-main-window-bg: var(--mono-bg-sidebar);
+  --transparency-spacebar-fixed-bg: var(--mono-bg-sidebar);
+  --account-switcher-fill: var(--mono-bg-sidebar);
+  --chat-list-bg: var(--mono-bg-chatlist);
+  --flash-page-bg: var(--mono-bg-main);
+  --prefs-well: var(--mono-bg-sidebar);
+
+  /* --- Neutralize Built-in Theme Gradients -------------------------------- */
+  --theme-background-gradient: none;
+  --theme-bg: var(--mono-bg-sidebar);
+  --gradient-brand: none;
+  --color-brand: var(--mono-active);
+
+  /* --- Core Appearance & Semantic Colors ---------------------------------- */
+  --color-bg: var(--mono-bg-main);
+  --color-bg-rgb: 0 0 0;
+  --color-fg: var(--mono-text-primary);
+  --color-fg-rgb: 255 255 255;
+
+  --color-primary: var(--mono-active);
+  --color-primary-rgb: 255 255 255;
+  --color-sms-sent-bg: var(--mono-bg-bubble-out);
+  --color-gray: var(--mono-text-muted);
+  --color-gray-rgb: 112 112 112;
+
+  --color-surface: var(--mono-bg-main);
+  --color-surface-rgb: 0 0 0;
+  --color-surface-dim: var(--mono-bg-main);
+  --color-surface-dark: var(--mono-text-primary);
+  --color-surface-dark-rgb: 255 255 255;
+  --color-on-surface: var(--mono-text-primary);
+  --color-on-surface-rgb: 255 255 255;
+  --color-on-surface-variant: var(--mono-text-secondary);
+  --color-on-surface-variant-rgb: 160 160 160;
+
+  --color-primary-container: var(--mono-bg-sidebar);
+  --color-secondary-container: var(--mono-bg-bubble-in);
+  --color-container-inside-secondary-container: var(--mono-bg-hover);
+  --color-container-content-base-1: var(--mono-text-secondary);
+  --color-on-secondary-container: var(--mono-text-secondary);
+  --color-tertiary-container: var(--mono-bg-chatlist);
+  --color-on-tertiary-container: var(--mono-text-secondary);
+  --color-outline: var(--mono-border);
+  --color-outline-variant: var(--mono-border);
+  --color-scrim: rgba(0, 0, 0, 0.72);
+  --color-overlay-modal: rgba(0, 0, 0, 0.72);
+  --color-backing-shade: var(--mono-bg-hover);
+  --color-highlight-reaction: var(--mono-bg-selected);
+
+  /* --- Neutralize Status & Solid Accent Colors ---------------------------- */
+  --error-color: var(--mono-icon);
+  --warning-color: var(--mono-text-secondary);
+  --color-on-error-container: var(--mono-icon);
+  --color-delete: var(--mono-text-primary);
+  --color-delete-background: var(--mono-bg-hover);
+  --color-pin: var(--mono-icon);
+  --color-solids-purple: var(--mono-icon);
+  --color-solids-violet: var(--mono-icon);
+  --color-solids-cyan: var(--mono-icon);
+  --color-solids-pink: var(--mono-icon);
+  --color-solids-green: var(--mono-icon);
+  --color-solids-yellow: var(--mono-icon);
+  --color-solids-orange: var(--mono-text-secondary);
+  --color-solids-orange-rgb: 160 160 160;
+  --color-solids-teal: var(--mono-icon);
+  --color-solids-turquoise: var(--mono-icon);
+
+  /* --- Appearance Layer (Beeper 4.3 Design System) ------------------------ */
+  --appearance-color-bg-dark: var(--mono-bg-main);
+  --appearance-color-bg-primary: var(--mono-bg-main);
+  --appearance-color-bg-primary-elevated: var(--mono-bg-chatlist);
+  --appearance-color-bg-secondary: var(--mono-bg-sidebar);
+  --appearance-color-bg-secondary-elevated: var(--mono-bg-hover);
+  --appearance-color-bg-inverse: var(--mono-active);
+
+  --appearance-color-bg-fill-primary: var(--mono-bg-hover);
+  --appearance-color-bg-fill-secondary: var(--mono-bg-selected);
+  --appearance-color-bg-fill-tertiary: #333333;
+  --appearance-color-bg-fill-quaternary: #404040;
+  --appearance-color-bg-fill-pressed: var(--mono-bg-selected);
+  --appearance-color-bg-fill-disabled: #1a1a1a;
+  --appearance-color-bg-fill-on-secondary: var(--mono-bg-hover);
+  --appearance-color-bg-fill-primary-inverse: var(--mono-bg-chatlist);
+  --appearance-color-bg-fill-secondary-inverse: var(--mono-bg-hover);
+
+  --appearance-color-bg-fill-main: var(--mono-active);
+  --appearance-color-bg-fill-main-pressed: #e6e6e6;
+  --appearance-color-bg-fill-main-disabled: #555555;
+  --appearance-color-bg-fill-main-muted: var(--mono-bg-hover);
+  --appearance-color-bg-fill-main-muted-pressed: var(--mono-bg-selected);
+
+  --appearance-color-bg-fill-danger: var(--mono-bg-selected);
+  --appearance-color-bg-fill-danger-hover: #383838;
+  --appearance-color-bg-fill-danger-pressed: #424242;
+  --appearance-color-bg-fill-danger-disabled: #1e1e1e;
+  --appearance-color-bg-fill-danger-muted: var(--mono-bg-hover);
+  --appearance-color-bg-fill-danger-muted-pressed: var(--mono-bg-selected);
+
+  --appearance-color-bg-fill-warning: var(--mono-bg-selected);
+  --appearance-color-bg-fill-warning-hover: #383838;
+  --appearance-color-bg-fill-warning-pressed: #424242;
+  --appearance-color-bg-fill-warning-disabled: #1e1e1e;
+  --appearance-color-bg-fill-warning-muted: var(--mono-bg-hover);
+  --appearance-color-bg-fill-warning-muted-pressed: var(--mono-bg-selected);
+
+  --appearance-color-text-primary: var(--mono-text-primary);
+  --appearance-color-text-secondary: var(--mono-text-secondary);
+  --appearance-color-text-tertiary: var(--mono-text-muted);
+  --appearance-color-text-quaternary: #555555;
+  --appearance-color-text-inverse: var(--mono-bg-main);
+  --appearance-color-text-main: var(--mono-active);
+  --appearance-color-text-main-disabled: var(--mono-text-muted);
+  --appearance-color-text-on-main: var(--mono-bg-main);
+  --appearance-color-text-danger: var(--mono-text-primary);
+  --appearance-color-text-danger-disabled: var(--mono-text-muted);
+  --appearance-color-text-on-danger: var(--mono-text-primary);
+  --appearance-color-text-warning: var(--mono-icon);
+  --appearance-color-text-warning-disabled: var(--mono-text-muted);
+  --appearance-color-text-on-warning: var(--mono-text-primary);
+
+  --appearance-color-border: var(--mono-border);
+  --appearance-color-border-secondary: var(--mono-border);
+  --appearance-color-border-tertiary: var(--mono-border);
+  --appearance-color-border-emphasis: #555555;
+  --appearance-color-border-main: var(--mono-border);
+  --appearance-color-border-main-emphasis: var(--mono-active);
+  --appearance-color-border-danger: var(--mono-border);
+  --appearance-color-border-danger-emphasis: var(--mono-icon);
+  --appearance-color-border-warning: var(--mono-border);
+  --appearance-color-border-warning-emphasis: var(--mono-icon);
+
+  --appearance-glass-neutral-fill: var(--mono-bg-chatlist);
+  --appearance-glass-main-fill: var(--mono-bg-selected);
+  --appearance-glass-main-fill-muted: var(--mono-bg-hover);
+  --appearance-translucent-neutral-fill-prominent: var(--mono-bg-chatlist);
+
+  /* --- Main Accent Tokens (Dark & Light) ---------------------------------- */
+  --main-dark-bg-fill-main: var(--mono-active);
+  --main-dark-bg-fill-main-pressed: #e6e6e6;
+  --main-dark-bg-fill-main-disabled: #555555;
+  --main-dark-bg-fill-main-muted: var(--mono-bg-hover);
+  --main-dark-bg-fill-main-muted-pressed: var(--mono-bg-selected);
+  --main-dark-bg-surface-main: var(--mono-bg-hover);
+  --main-dark-border: var(--mono-border);
+  --main-dark-border-emphasis: var(--mono-active);
+  --main-dark-text: var(--mono-active);
+  --main-dark-text-disabled: var(--mono-text-muted);
+  --main-dark-text-on-main: var(--mono-bg-main);
+
+  --main-light-bg-fill-main: var(--mono-active);
+  --main-light-bg-fill-main-pressed: #e6e6e6;
+  --main-light-bg-fill-main-disabled: #555555;
+  --main-light-bg-fill-main-muted: var(--mono-bg-hover);
+  --main-light-bg-fill-main-muted-pressed: var(--mono-bg-selected);
+  --main-light-bg-surface-main: var(--mono-bg-hover);
+  --main-light-border: var(--mono-border);
+  --main-light-border-emphasis: var(--mono-active);
+  --main-light-text: var(--mono-active);
+  --main-light-text-disabled: var(--mono-text-muted);
+  --main-light-text-on-main: var(--mono-bg-main);
+
+  /* --- Legacy Surface, Text, Icon & Control Tokens ------------------------ */
+  --color-background-elevated: var(--mono-bg-chatlist);
+  --color-background-elevated-hover: var(--mono-bg-hover);
+  --color-background-grouped: var(--mono-bg-sidebar);
+  --color-background-grouped-weak: var(--mono-bg-main);
+  --color-background-input: var(--mono-bg-chatlist);
+  --color-background-kbd: var(--mono-bg-hover);
+  --color-background-menu-badge: var(--mono-bg-hover);
+  --color-background-menu-opaque: var(--mono-bg-chatlist);
+  --color-background-menu-option-hover: var(--mono-bg-selected);
+  --color-background-message-bubble-received: var(--mono-bg-bubble-in);
+  --color-background-scrollbar: var(--mono-scrollbar-thumb);
+  --color-background-scrollbar-hover: var(--mono-scrollbar-thumb-hover);
+  --color-background-select: var(--mono-bg-chatlist);
+  --color-background-select-disabled: var(--mono-bg-sidebar);
+  --color-background-selected: var(--mono-bg-selected);
+  --color-background-selected-primary: var(--mono-bg-selected);
+  --color-background-tag: var(--mono-bg-hover);
+  --color-background-emoji-mart: var(--mono-bg-chatlist);
+  --color-bg-fill-primary: var(--mono-bg-selected);
+
+  --color-background-button-primary: var(--mono-active);
+  --color-background-button-primary-active: #e6e6e6;
+  --color-background-button-primary-disabled: #404040;
+  --color-background-button-secondary: var(--mono-bg-hover);
+  --color-background-button-secondary-active: var(--mono-bg-selected);
+  --color-background-button-secondary-disabled: var(--mono-bg-chatlist);
+  --color-background-button-translucent: var(--mono-bg-hover);
+  --color-background-button-translucent-active: var(--mono-bg-selected);
+  --color-background-button-ghost-hover: var(--mono-bg-hover);
+  --color-background-button-ghost-active: var(--mono-bg-selected);
+  --color-button-bg: var(--mono-bg-hover);
+  --color-button-fg: var(--mono-text-primary);
+
+  --color-border-neutrals: var(--mono-border);
+  --color-border-neutrals-weak: var(--mono-border-subtle);
+  --color-border-translucent: var(--mono-border);
+  --color-border-translucent-strong: var(--mono-border);
+  --color-border-translucent-weak: var(--mono-border-subtle);
+  --color-border-input: var(--mono-border);
+  --color-border-input-active: #555555;
+  --color-border-button-secondary: var(--mono-border);
+  --color-border-button-secondary-active: #555555;
+
+  --color-text-primary: var(--mono-text-primary);
+  --color-text-secondary: var(--mono-text-secondary);
+  --color-text-tertiary: var(--mono-text-muted);
+  --color-text-neutrals: var(--mono-text-primary);
+  --color-text-neutrals-weak: var(--mono-text-secondary);
+  --color-text-neutrals-subtle: var(--mono-text-muted);
+  --color-text-translucent: var(--mono-text-primary);
+  --color-text-translucent-weak: var(--mono-text-secondary);
+  --color-text-translucent-subtle: var(--mono-text-muted);
+  --color-text-on-accent-weak: var(--mono-text-secondary);
+  --color-text-info: var(--mono-text-primary);
+  --color-text-success: var(--mono-icon);
+  --color-text-danger: var(--mono-text-primary);
+  --color-text-button-secondary: var(--mono-text-primary);
+  --color-text-button-secondary-disabled: var(--mono-text-muted);
+
+  --color-icon-neutrals: var(--mono-icon);
+  --color-icon-neutrals-strong: var(--mono-text-primary);
+  --color-icon-neutrals-weak: var(--mono-text-muted);
+  --color-icon-translucent: var(--mono-icon);
+  --color-icon-translucent-strong: var(--mono-text-primary);
+  --color-icon-translucent-weak: var(--mono-text-muted);
+
+  /* --- Interactive & Focus Tokens ----------------------------------------- */
+  --app-focus-ring: var(--mono-active);
+  --theme-accent: var(--mono-active);
+  --theme-accent-fill: var(--mono-bg-hover);
+  --toggle-accent: var(--mono-active);
+  --checkbox-style-bg-selected: var(--mono-active);
+  --compose-message-accent: var(--mono-icon);
+  --audio-bar-bg: var(--mono-bg-bubble-in);
+  --audio-bar-border: var(--mono-border);
+  --mark-bg: var(--mono-bg-selected);
+
+  /* --- Message Bubble Tokens ---------------------------------------------- */
+  --chat-view-bubble-radius: 10px;
+  --chat-view-size-bubble-radius: 10px;
+  --chat-view-bubble-padding-x: 13px;
+  --chat-view-bubble-padding-y: 9px;
+  --bubble-out-bg: var(--mono-bg-bubble-out);
+  --bubble-out-fg: var(--mono-text-primary);
+  --bubble-out-quote-fg: var(--mono-text-secondary);
+
+  --chat-view-style-bubble-in-bg: var(--mono-bg-bubble-in);
+  --chat-view-style-bubble-in-content: var(--mono-text-primary);
+  --chat-view-style-bubble-in-content-secondary: var(--mono-text-secondary);
+  --chat-view-style-bubble-in-content-link: var(--mono-text-primary);
+  --chat-view-style-bubble-out-bg: var(--mono-bg-bubble-out);
+  --chat-view-style-bubble-out-content: var(--mono-text-primary);
+  --chat-view-style-bubble-out-content-secondary: var(--mono-text-secondary);
+  --chat-view-style-bubble-out-content-link: var(--mono-text-primary);
+
+  /* --- Remove Unnecessary Shadows & Glows --------------------------------- */
+  --shadows-base-none: none;
+  --shadows-base-sm: none;
+  --shadows-base-xl: none;
+  --shadows-background-elevated: none;
+  --shadows-button-secondary: none;
+  --shadows-menu: none;
+  --shadows-interactive-focus: 0 0 0 1px var(--mono-active);
+  --shadow-medium-15: none;
+  --shadow-large-15: none;
+  --appearance-shadow-xs-color: transparent;
+  --appearance-shadow-sm-1-color: transparent;
+  --appearance-shadow-sm-2-color: transparent;
+  --appearance-shadow-md-1-color: transparent;
+  --appearance-shadow-md-2-color: transparent;
+  --appearance-shadow-lg-1-color: transparent;
+  --appearance-shadow-lg-2-color: transparent;
+  --appearance-shadow-xl-1-color: transparent;
+  --appearance-shadow-xl-2-color: transparent;
+  --appearance-shadow-2xl-color: transparent;
+  --appearance-shadow-3xl-color: transparent;
+}
+
+/* Ensure theme tokens hold under both system color schemes */
+@media (prefers-color-scheme: dark), (prefers-color-scheme: light) {
+  :root,
+  :root:not([data-theme="light"]),
+  :root:not([data-theme="dark"]),
+  body,
+  body.theme-monochrome,
+  body.theme-rich {
+    --color-bg: var(--mono-bg-main);
+    --color-fg: var(--mono-text-primary);
+    --color-primary: var(--mono-active);
+    --color-surface: var(--mono-bg-main);
+    --color-on-surface: var(--mono-text-primary);
+    --color-on-surface-variant: var(--mono-text-secondary);
+    --color-secondary-container: var(--mono-bg-bubble-in);
+    --color-background-elevated: var(--mono-bg-chatlist);
+    --color-background-elevated-hover: var(--mono-bg-hover);
+    --color-background-selected: var(--mono-bg-selected);
+    --color-background-menu-opaque: var(--mono-bg-chatlist);
+    --color-background-menu-option-hover: var(--mono-bg-selected);
+    --color-background-message-bubble-received: var(--mono-bg-bubble-in);
+    --color-background-scrollbar: var(--mono-scrollbar-thumb);
+    --color-background-scrollbar-hover: var(--mono-scrollbar-thumb-hover);
+    --appearance-color-bg-primary: var(--mono-bg-main);
+    --appearance-color-bg-secondary: var(--mono-bg-sidebar);
+    --appearance-color-text-primary: var(--mono-text-primary);
+    --appearance-color-text-secondary: var(--mono-text-secondary);
+    --appearance-color-text-tertiary: var(--mono-text-muted);
+    --appearance-color-text-on-main: var(--mono-bg-main);
+    --appearance-color-border: var(--mono-border);
+    --appearance-color-border-secondary: var(--mono-border);
+    --appearance-color-border-tertiary: var(--mono-border);
+    --bubble-out-bg: var(--mono-bg-bubble-out);
+    --bubble-out-fg: var(--mono-text-primary);
+    --theme-background-gradient: none;
+    --theme-bg: var(--mono-bg-sidebar);
+    --gradient-brand: none;
+  }
+
+  body.theme-monochrome .button-sentiment--main,
+  body.theme-rich .button-sentiment--main {
+    --button-sentiment-primary-bg: var(--mono-active);
+    --button-sentiment-primary-bg-hover: #e6e6e6;
+    --button-sentiment-primary-bg-pressed: #d9d9d9;
+    --button-sentiment-primary-bg-disabled: #404040;
+    --button-sentiment-secondary-bg: var(--mono-bg-hover);
+    --button-sentiment-secondary-bg-hover: var(--mono-bg-selected);
+    --button-sentiment-secondary-bg-pressed: #333333;
+    --button-sentiment-secondary-text: var(--mono-text-primary);
+    --button-sentiment-quaternary-text: var(--mono-text-primary);
+  }
+}
+
+
+/* ============================================================================
+   2. GLOBAL TYPOGRAPHY (JETBRAINS MONO)
+   ============================================================================ */
+
+html,
+body,
+button,
+input,
+textarea,
+select,
+code,
+pre,
+kbd,
+.DefaultAvatar-module__circle {
+  font-family: var(--mono-font) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--mono-bg-sidebar) !important;
+  color: var(--mono-text-primary);
+  font-weight: 400;
+  font-feature-settings: "liga" 0, "calt" 1;
+}
+
+::selection {
+  background: #3d3d3d;
+  color: var(--mono-text-primary);
+}
+
+/* Monochrome focus rings (replaces blue glow) */
+:focus-visible {
+  outline-color: var(--mono-active);
+}
+
+
+/* ============================================================================
+   3. TWO-PANEL LAYOUT & CORE SURFACES
+   ============================================================================ */
+
+.home {
+  background: var(--mono-bg-sidebar);
+}
+
+/* Narrow leftmost account/spaces sidebar rail
+ * IMPORTANT: Only style the docked rail or actively hovered floating rail.
+ * When collapsed/floating, Beeper leaves a 15px transparent edge-hover trigger
+ * over .threads (z-index: 2); painting it solid would clip the chat list left edge. */
+.account-switcher:not(.account-switcher--floating),
+.account-switcher.account-switcher--floating.account-switcher--hovering,
+.threads-list-container.spaces .account-switcher:not(.account-switcher--floating),
+.threads-list-container.spaces .account-switcher--floating.account-switcher--hovering,
+.threads-list-container.spaces.spaces--named .account-switcher--floating.account-switcher--hovering {
+  background: var(--mono-bg-sidebar) !important;
+  background-color: var(--mono-bg-sidebar) !important;
+  background-image: none !important;
+  border-right: 1px solid var(--mono-border);
+  box-shadow: none !important;
+}
+
+.account-switcher.account-switcher--floating:not(.account-switcher--hovering),
+.threads-list-container.spaces .account-switcher.account-switcher--floating:not(.account-switcher--hovering) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-right: none !important;
+  box-shadow: none !important;
+}
+
+.account-switcher.account-switcher--floating:not(.account-switcher--hovering):after {
+  display: none !important;
+}
+
+.threads-list-container.spaces .spaces-top-fill,
+.threads-list-container.spaces .threads:before,
+.threads-list-container.spaces .threads:after {
+  background: none !important;
+}
+
+/* Chat list column */
+.threads,
+:root[data-theme="light"] .threads-list-container.spaces .threads,
+:root:not([data-theme="dark"]) .threads-list-container.spaces .threads {
+  background-color: var(--mono-bg-chatlist) !important;
+  border-right: 1px solid var(--mono-border);
+  box-shadow: none !important;
+}
+
+.threads:not(.chatlist-avatar-rail) {
+  padding-left: 0;
+}
+
+/* Subtle resize handle between left and right panels */
+.resize-handle {
+  background: transparent;
+}
+
+.resize-handle.dragging:after {
+  background: var(--mono-active);
+  width: 1px;
+}
+
+/* Right panel — Conversation container */
+.right-wrapper,
+:root[data-theme="light"] :where(.new-navigation) .right-wrapper,
+:root:not([data-theme="dark"]) :where(.new-navigation) .right-wrapper {
+  background-color: var(--mono-bg-main) !important;
+}
+
+.right-wrapper .right {
+  margin: 0;
+  background: var(--mono-bg-main);
+  border-radius: 0;
+  filter: none !important;
+  box-shadow: none !important;
+}
+
+.conversation,
+.subheader-content,
+.UnreadThreads-module__view {
+  background-color: var(--mono-bg-main);
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Optional right-hand chat info drawer */
+.thread-info,
+.thread-info-inner {
+  background: var(--mono-bg-sidebar);
+  border-left: 1px solid var(--mono-border);
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+
+/* ============================================================================
+   4. LEFT PANEL — SIDEBAR RAIL, HEADER & TOOLBAR
+   ============================================================================ */
+
+/* Sidebar rail buttons & labels */
+.account-switcher .sidebar-button,
+.account-switcher .sidebar-button > button {
+  border-radius: 8px;
+  color: var(--mono-icon);
+  transition: background-color var(--mono-transition-fast), color var(--mono-transition-fast);
+}
+
+.account-switcher .sidebar-button > button:hover,
+.threads-list-container.spaces .account-container button.sidebar-button-label:hover {
+  background-color: var(--mono-bg-hover);
+  color: var(--mono-text-primary);
+}
+
+.account-switcher .sidebar-button.selected,
+.account-switcher .sidebar-button.selected > button,
+.threads-list-container.spaces.spaces--named .sidebar-button.selected ~ .sidebar-button-label {
+  background-color: var(--mono-bg-selected) !important;
+  color: var(--mono-text-primary) !important;
+}
+
+.threads-list-container.spaces .account-container button.sidebar-button-label {
+  border-radius: 8px;
+  color: var(--mono-text-secondary);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.threads-list-container.spaces.spaces--named .sidebar-button.selected ~ .sidebar-button-label {
+  font-weight: 600;
+}
+
+/* Monochrome network / bridge / space icons (preserves user photo avatars) */
+.brand-combined-icon {
+  filter: grayscale(100%) contrast(1.06);
+}
+
+.brand-combined-icon .brand-background,
+.BrandNetworkIcon-module__brandBackground,
+.ThreadListItem-module__platformIcon .is-badge .brand-background {
+  background: var(--mono-bg-hover) !important;
+  background-image: none !important;
+  border: 1px solid var(--mono-border);
+}
+
+.BrandNetworkIcon-module__brandNetworkIcon,
+.BrandNetworkIcon-module__brandNetworkIcon svg,
+.ThreadListItem-module__platformIcon .is-badge .brand-combined-icon {
+  color: var(--mono-icon) !important;
+}
+
+/* Default letter avatars (monochrome surface, keeps photo avatars intact) */
+.DefaultAvatar-module__circle {
+  background: var(--mono-bg-hover) !important;
+  background-image: none !important;
+  color: var(--mono-icon) !important;
+  border: 1px solid var(--mono-border);
+  font-weight: 500;
+}
+
+/* Chat list top header bar (Beeper header + filter, search, compose icons)
+ * Preserves Electron draggable region on empty space while keeping controls clickable. */
+.left-pane-header {
+  background: var(--mono-bg-chatlist);
+  border-bottom: 1px solid var(--mono-border);
+  padding: 6px 8px 6px 14px;
+  -webkit-app-region: drag;
+}
+
+.left-pane-header button,
+.left-pane-header a,
+.left-pane-header input,
+.left-pane-header [role="button"] {
+  -webkit-app-region: no-drag;
+}
+
+.tab-bar {
+  color: var(--mono-text-primary);
+  margin-left: 0;
+  gap: 2px;
+}
+
+.CurrentAccountNav-module__displayNameContainer {
+  color: var(--mono-text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.CurrentAccountNav-module__filterSubtitle,
+.CurrentAccountNav-module__chevron,
+.CurrentAccountNav-module__statusIcon {
+  color: var(--mono-text-secondary);
+}
+
+/* Monochrome toolbar icons (filter, search, compose, spaces toggle, footer) */
+.tab-bar button.chat-list-header-btn,
+.tab-bar.CurrentAccountNav-module__spacesToggle button.CurrentAccountNav-module__spaceIconButton,
+.left-pane-footer button,
+.threads-list-container.spaces .spaces-sidebar-header button.spaces-edit-button {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  color: var(--mono-icon);
+  background: transparent;
+  transition: background-color var(--mono-transition-fast), color var(--mono-transition-fast);
+}
+
+.threads-list-container.spaces .spaces-sidebar-header button.spaces-edit-button {
+  width: auto;
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+.tab-bar button.chat-list-header-btn:hover,
+.tab-bar.CurrentAccountNav-module__spacesToggle button.CurrentAccountNav-module__spaceIconButton:hover,
+.left-pane-footer button:hover,
+.threads-list-container.spaces .spaces-sidebar-header button.spaces-edit-button:hover:not(:disabled) {
+  background-color: var(--mono-bg-hover);
+  color: var(--mono-text-primary);
+}
+
+.tab-bar button.chat-list-header-btn:active,
+.tab-bar button.chat-list-header-btn.selected,
+.left-pane-footer button:active {
+  background-color: var(--mono-bg-selected);
+  color: var(--mono-text-primary);
+}
+
+.tab-bar button.chat-list-header-btn svg,
+.tab-bar-btn button svg,
+.left-pane-footer button svg {
+  color: inherit;
+  width: 16px;
+  height: 16px;
+}
+
+/* Active filter button state */
+.FilterButton-module__filterButton.FilterButton-module__active {
+  --accent: var(--mono-active);
+  background-color: var(--mono-bg-hover) !important;
+  color: var(--mono-text-primary) !important;
+  box-shadow: inset 0 0 0 1px var(--mono-active) !important;
+  border-radius: 6px !important;
+}
+
+.FilterButton-module__filterButton.FilterButton-module__active svg,
+.FilterButton-module__filterButton.FilterButton-module__active .FilterButton-module__count {
+  color: var(--mono-text-primary) !important;
+}
+
+.FilterButton-module__count {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Unread / account indicator badges (high-contrast white pill with black count) */
+.AccountBadge-module__dot {
+  background: var(--mono-active) !important;
+  color: var(--mono-bg-main) !important;
+}
+
+.AccountBadge-module__dot.AccountBadge-module__unreadWithNumber {
+  background: var(--mono-active) !important;
+  color: var(--mono-bg-main) !important;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.AccountBadge-module__dot.AccountBadge-module__snoozed {
+  background: var(--mono-bg-hover) !important;
+  color: var(--mono-icon) !important;
+  border: 1px solid var(--mono-border);
+}
+
+/* Left pane footer */
+.left-pane-footer {
+  border-top: 1px solid var(--mono-border-subtle);
+}
+
+.threads-list-container .left-pane-footer.left-pane-footer--with-name button.current-user-name {
+  color: var(--mono-text-secondary);
+  font-size: 12px;
+}
+
+.threads-list-container .left-pane-footer.left-pane-footer--with-name button.current-user-upgrade {
+  color: var(--mono-text-primary);
+}
+
+
+/* ============================================================================
+   5. CHAT LIST & CHAT ENTRIES
+   ============================================================================ */
+
+.threads:not(.chatlist-avatar-rail) .virtual-list,
+.threads:not(.chatlist-avatar-rail) .inbox-zero {
+  padding: 6px 6px 0 6px;
+  box-sizing: border-box;
+}
+
+/* Subtle row separators */
+.sidebar-thread section:after {
+  height: 1px;
+  background: var(--mono-border-subtle);
+  opacity: 1;
+}
+
+.sidebar-thread:hover section:after,
+.sidebar-thread.isSelected section:after,
+.sidebar-thread.isNextSelected section:after,
+.pinned-threads .sidebar-thread section:after {
+  display: none;
+}
+
+/* Chat row container with isolated stacking context for ::before highlight */
+.ThreadListItem-module__wrapper,
+.PinnedThreadListItem-module__wrapper {
+  isolation: isolate;
+  border-radius: 6px;
+}
+
+.ThreadListItem-module__wrapper:before,
+.PinnedThreadListItem-module__wrapper:before {
+  content: "";
+  position: absolute;
+  inset: 1px 0;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: inset 0 0 0 0 transparent;
+  z-index: -1;
+  transition: background-color var(--mono-transition-fast), box-shadow var(--mono-transition-fast);
+}
+
+/* Hover state */
+.ThreadListItem-module__wrapper:hover:not(.ThreadListItem-module__isSelected):before,
+.PinnedThreadListItem-module__wrapper:hover:not(.PinnedThreadListItem-module__isSelected):before {
+  background: var(--mono-bg-hover);
+}
+
+/* Selected chat state with white left active-indicator bar */
+.ThreadListItem-module__wrapper.ThreadListItem-module__isSelected:before,
+:where(body.new-navigation) .ThreadListItem-module__wrapper.ThreadListItem-module__isSelected:before {
+  background: var(--mono-bg-selected) !important;
+  border-radius: 6px !important;
+  box-shadow: inset 3px 0 0 0 var(--mono-active) !important;
+}
+
+.PinnedThreadListItem-module__wrapper.PinnedThreadListItem-module__isSelected:before,
+:where(body.new-navigation) .PinnedThreadListItem-module__wrapper.PinnedThreadListItem-module__isSelected:before {
+  background: var(--mono-bg-selected) !important;
+  border-radius: 6px !important;
+}
+
+.ThreadListItem-module__internal {
+  box-sizing: border-box;
+  padding: 10px 10px 10px 8px;
+  color: var(--mono-text-primary);
+}
+
+/* Prevent avatar clipping and preserve exact circular proportions */
+.ThreadListItem-module__avatar {
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.ThreadAvatar-module__wrapper,
+.ThreadAvatar-module__avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.ThreadAvatar-module__avatar {
+  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+}
+
+.ThreadListItem-module__avatar .participant-img,
+.PinnedThreadListItem-module__avatarWrapper .participant-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+/* Chat name */
+.ThreadListItem-module__title,
+.sidebar-thread .title {
+  color: var(--mono-text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.ThreadListItem-module__isUnread .ThreadListItem-module__title {
+  font-weight: 600;
+  color: var(--mono-text-primary);
+}
+
+/* Message preview & subtitle */
+.ThreadListItem-module__preview {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--mono-text-secondary);
+}
+
+.ThreadListItem-module__previewText,
+.ThreadListItem-module__subtitle {
+  opacity: 1;
+  color: var(--mono-text-secondary);
+}
+
+.ThreadListItem-module__subtitle {
+  font-weight: 500;
+}
+
+/* Chat timestamp */
+.ThreadListItem-module__timestamp {
+  color: var(--mono-text-muted);
+  opacity: 1;
+  font-size: 11px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.ThreadListItem-module__header svg,
+.sidebar-thread .title svg {
+  color: var(--mono-text-muted);
+}
+
+/* Unread dot & count badge in chat list */
+.ThreadListItem-module__wrapper {
+  --unread-badge-background: var(--mono-active);
+}
+
+.ThreadListItem-module__wrapper.ThreadListItem-module__isMuted {
+  --unread-badge-background: #3a3a3a;
+}
+
+.ThreadListItem-module__unreadIndicator {
+  background: var(--unread-badge-background);
+}
+
+.ThreadListItem-module__unreadCount,
+.UnreadThreads-module__pillCount {
+  background: var(--unread-badge-background, var(--mono-active)) !important;
+  color: var(--mono-bg-main) !important;
+  font-size: 10.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ThreadListItem-module__isMuted .ThreadListItem-module__unreadCount {
+  background: #333333 !important;
+  color: var(--mono-text-secondary) !important;
+}
+
+.ThreadListItem-module__unreadMention {
+  color: var(--mono-active);
+}
+
+.ThreadListItem-module__erroredIndicator {
+  background: var(--mono-icon);
+}
+
+/* Unread inbox pill */
+.UnreadThreads-module__pill {
+  border: 1px solid var(--mono-border);
+  border-radius: 6px;
+  color: var(--mono-text-primary);
+  font-size: 12px;
+  font-weight: 500;
+  transition: background-color var(--mono-transition-fast);
+}
+
+.UnreadThreads-module__pill:hover {
+  background: var(--mono-bg-hover);
+}
+
+.UnreadThreads-module__pill.UnreadThreads-module__pillSelected {
+  background: var(--mono-bg-selected);
+  border-color: var(--mono-border);
+}
+
+/* Pinned threads */
+.PinnedThreadListItem-module__wrapper {
+  --bubble-bg-color: var(--mono-active);
+  --bubble-fg-color: var(--mono-bg-main);
+  --preview-bg-color: var(--mono-bg-chatlist);
+  --preview-border-color: var(--mono-border);
+  --preview-fg-color: var(--mono-text-primary);
+  --preview-shadow: none;
+}
+
+.PinnedThreadListItem-module__title {
+  color: var(--mono-text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.PinnedThreadListItem-module__isSelected .PinnedThreadListItem-module__title {
+  color: var(--mono-text-primary);
+}
+
+.PinnedThreadListItem-module__activityIndicator,
+.PinnedThreadListItem-module__typingIndicator {
+  box-shadow: none !important;
+}
+
+
+/* ============================================================================
+   6. RIGHT PANEL — CONVERSATION HEADER, MESSAGES & BUBBLES
+   ============================================================================ */
+
+/* Conversation header */
+.right-pane-header {
+  background: var(--mono-bg-main);
+  border-bottom: 1px solid var(--mono-border);
+}
+
+.right-pane-header.right-pane-header-thread {
+  background: transparent;
+  border-bottom: none;
+}
+
+.thread-header-left .thread-header-avatar {
+  background: var(--mono-bg-main);
+  box-shadow: none !important;
+}
+
+.thread-header-left .thread-header-info {
+  background: var(--mono-bg-sidebar);
+  outline: 1px solid var(--mono-border) !important;
+  outline-offset: -1px !important;
+  border-radius: 8px;
+  box-shadow: none !important;
+  padding: 5px 10px;
+}
+
+.thread-header-left .thread-header-name,
+.thread-header .thread-title-top {
+  color: var(--mono-text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.thread-header-left .thread-header-status {
+  color: var(--mono-text-secondary);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.thread-header-left .thread-header-name-chevron,
+.thread-header-left .thread-header-disappearing-timer {
+  color: var(--mono-text-muted);
+}
+
+/* Conversation header toolbar icons */
+.thread-header-right .thread-header-right-buttons .feedback-btn,
+.thread-header-right .thread-header-right-buttons .btn-ghost,
+.thread-header-lhs button {
+  background: var(--mono-bg-main);
+  color: var(--mono-icon);
+  border-radius: 6px;
+  transition: background-color var(--mono-transition-fast), color var(--mono-transition-fast);
+}
+
+.thread-header-right .thread-header-right-buttons .feedback-btn:hover,
+.thread-header-right .thread-header-right-buttons .btn-ghost:hover,
+.thread-header-lhs button:hover {
+  background: var(--mono-bg-hover);
+  color: var(--mono-text-primary);
+}
+
+.thread-header-right .thread-header-right-buttons .btn-ghost:active,
+.thread-header-lhs button:active {
+  background: var(--mono-bg-selected);
+}
+
+.thread-header-lhs .thread-header-reminder .thread-header-reminder-inner {
+  background: var(--mono-bg-sidebar) !important;
+  color: var(--mono-icon) !important;
+  border: 1px solid var(--mono-border);
+  border-radius: 6px;
+}
+
+/* Date dividers & sticky date pill */
+.date div,
+.sticky-date-slider .date div {
+  background: var(--mono-bg-sidebar);
+  color: var(--mono-text-muted);
+  border: 1px solid var(--mono-border-subtle);
+  outline: none !important;
+  box-shadow: none !important;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 10px;
+}
+
+@container scroll-state(stuck:top) {
+  .sticky-date-slider .date div {
+    background: var(--mono-bg-sidebar);
+    outline: 1px solid var(--mono-border) !important;
+    outline-offset: -1px !important;
+    box-shadow: none !important;
+    color: var(--mono-text-secondary);
+  }
+}
+
+/* Unread messages divider */
+.unread-divider:before,
+.unread-divider:after {
+  background: var(--mono-border);
+}
+
+.unread-divider span {
+  color: var(--mono-text-primary);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* Message spacing */
+.message-container {
+  --message-gap-below: 4px;
+}
+
+/* Incoming message bubbles (dark grey surface, white text) */
+.MessageContent-module__contents {
+  background: var(--mono-bg-bubble-in);
+  color: var(--mono-text-primary);
+  border: 1px solid #242424;
+  border-radius: var(--chat-view-bubble-radius);
+}
+
+/* Outgoing message bubbles (medium grey surface, white text) */
+.MessageContent-module__contents.MessageContent-module__isSender,
+.MessageContent-module__contents.MessageContent-module__isSender.MessageContent-module__isSMS:not(.MessageContent-module__isErrored) {
+  background: var(--mono-bg-bubble-out) !important;
+  color: var(--mono-text-primary) !important;
+  border: 1px solid #3a3a3a;
+  --bubble-out-bg: var(--mono-bg-bubble-out);
+  --bubble-out-fg: var(--mono-text-primary);
+}
+
+.MessageContent-module__contents.MessageContent-module__isSender.MessageContent-module__isErrored {
+  background: var(--mono-bg-bubble-in) !important;
+  color: var(--mono-text-secondary) !important;
+  border: 1px dashed var(--mono-border);
+}
+
+.is-scheduled .MessageContent-module__contents.MessageContent-module__isSender {
+  background: var(--mono-bg-main) !important;
+  color: var(--mono-text-secondary) !important;
+  border: 1px dashed var(--mono-border);
+}
+
+/* Keep emoji-only & system action messages borderless */
+.bubble-mode .type-emoji:not(.is-deleted) .MessageContent-module__contents,
+.bubble-mode .type-action .MessageContent-module__contents {
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+.bubble-mode .type-action .message-contents {
+  color: var(--mono-text-muted);
+  font-size: 11.5px;
+}
+
+/* Message typography */
+.message-contents,
+.bubble-mode .message-contents {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.48;
+  letter-spacing: -0.005em;
+}
+
+/* Group sender names — strictly monochrome */
+.MessageSender-module__senderName {
+  color: var(--mono-icon) !important;
+  font-size: 11.5px;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.MessageSender-module__realSender {
+  color: var(--mono-text-muted);
+  font-size: 11px;
+}
+
+/* Links, inline code, code blocks, and quotes inside messages */
+.message-contents a,
+.tweet-text a {
+  color: var(--mono-text-primary);
+  border-bottom: 1px solid var(--mono-text-muted);
+  text-decoration: none;
+  transition: border-color var(--mono-transition-fast);
+}
+
+.message-contents a:hover,
+.tweet-text a:hover {
+  border-bottom-color: var(--mono-text-primary);
+}
+
+.message-contents code,
+.ProseMirror code {
+  background: var(--mono-bg-code);
+  color: var(--mono-icon);
+  border: 1px solid var(--mono-border-subtle);
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.message-contents pre code,
+.ProseMirror pre {
+  background: var(--mono-bg-code);
+  color: var(--mono-icon);
+  border: 1px solid var(--mono-border);
+  border-radius: 6px;
+}
+
+.message-contents blockquote,
+.ProseMirror blockquote {
+  background: rgba(255, 255, 255, 0.04);
+  border-left: 2px solid var(--mono-text-muted);
+  color: var(--mono-text-secondary);
+}
+
+/* Quoted / replied message preview */
+.linked-message-content {
+  color: var(--mono-text-secondary);
+  font-size: 12px;
+}
+
+/* Timestamps & read receipts */
+.message .timestamp,
+.bubble-mode .message .timestamp,
+.bubble-mode :not(.is-sender) .message .timestamp {
+  color: var(--mono-text-muted);
+  opacity: 1;
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.MessageReadableMetadata-module__readableMetadata {
+  color: var(--mono-text-muted);
+  opacity: 1;
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.MessageReadableMetadata-module__readableMetadata.MessageReadableMetadata-module__isSender:where(:not(.MessageReadableMetadata-module__attachment)) {
+  color: var(--mono-text-secondary);
+  opacity: 0.9;
+}
+
+.MessageFooter-module__messageInfoLine,
+.MessageFooter-module__messageInfoSeparator,
+.MessageFooter-module__editHistoryStaticLabel,
+.message-seen-by {
+  color: var(--mono-text-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.MessageFooter-module__editHistoryButton {
+  color: var(--mono-text-secondary);
+}
+
+/* Reactions */
+.message-reaction-container,
+.message-reactions.bubble > .message-reaction-container {
+  background: var(--mono-bg-chatlist);
+  border: 1px solid var(--mono-border);
+  color: var(--mono-text-primary);
+  border-radius: 999px;
+}
+
+.MessageReactions-module__isOwnReaction {
+  border-color: var(--mono-text-muted) !important;
+}
+
+.MessageReactions-module__isOwnReaction:before {
+  background: var(--mono-bg-selected);
+}
+
+/* Message hover flyover action bar (0px-tall container; keep borderless & transparent) */
+.BrandMessageFlyover-module__flyover {
+  background: transparent;
+  border: none;
+  box-shadow: none !important;
+}
+
+.BrandMessageFlyover-module__flyover button {
+  color: var(--mono-icon);
+  border-radius: 6px;
+  transition: background-color var(--mono-transition-fast), color var(--mono-transition-fast);
+}
+
+.BrandMessageFlyover-module__flyover button:hover {
+  filter: none;
+  background: var(--mono-bg-hover);
+  color: var(--mono-text-primary);
+}
+
+/* Forwarded frame */
+.MessageContent-module__forwardedFrame {
+  background: var(--mono-bg-bubble-in);
+  border: 1px solid var(--mono-border-subtle);
+  border-radius: var(--chat-view-bubble-radius);
+}
+
+/* Audio player inside messages */
+.audio-player {
+  background: var(--mono-bg-bubble-in);
+  border: 1px solid var(--mono-border-subtle);
+  color: var(--mono-text-primary);
+}
+
+.is-sender .audio-player {
+  background: var(--mono-bg-bubble-out);
+  border-color: #3a3a3a;
+  color: var(--mono-text-primary);
+  border-radius: var(--chat-view-bubble-radius);
+}
+
+/* Highlight pulse when jumping to a message */
+.MessageContent-module__isHighlighted {
+  background-color: var(--mono-bg-selected);
+}
+
+/* Scroll-to-bottom floating button */
+.ScrollToBottom-module__scrollToBottom {
+  background: var(--mono-bg-chatlist);
+  color: var(--mono-icon);
+  outline: 1px solid var(--mono-border) !important;
+  outline-offset: -1px !important;
+  box-shadow: none !important;
+  transition: opacity 150ms ease, background-color var(--mono-transition-fast);
+}
+
+.ScrollToBottom-module__scrollToBottom:hover {
+  background: var(--mono-bg-hover);
+  color: var(--mono-text-primary);
+}
+
+
+/* ============================================================================
+   7. MESSAGE COMPOSER & INPUT CONTROLS
+   ============================================================================ */
+
+.ComposeMessage-module__wrapper {
+  background-color: var(--mono-bg-main);
+  padding: 8px 12px 10px;
+}
+
+.ComposeMessage-module__input {
+  background: var(--mono-bg-chatlist);
+  color: var(--mono-text-primary);
+  outline: 1px solid var(--mono-border) !important;
+  outline-offset: -1px !important;
+  border-radius: 10px;
+  box-shadow: none !important;
+  transition: outline-color var(--mono-transition-fast), background-color var(--mono-transition-fast);
+}
+
+.ComposeMessage-module__input:focus-within {
+  outline-color: #555555 !important;
+}
+
+.ComposeMessage-module__textArea .ProseMirror {
+  color: var(--mono-text-primary);
+  font-size: 13px;
+  line-height: 1.45;
+  caret-color: var(--mono-active);
+}
+
+.ComposeMessage-module__textArea p.is-editor-empty:only-child:before {
+  color: var(--mono-text-muted);
+}
+
+.ComposeMessage-module__textAreaButtons {
+  color: var(--mono-icon);
+}
+
+.ComposeMessage-module__textAreaButtons button {
+  color: var(--mono-icon);
+  border-radius: 6px;
+  transition: background-color var(--mono-transition-fast), color var(--mono-transition-fast);
+}
+
+.ComposeMessage-module__textAreaButtons button:hover {
+  background: var(--mono-bg-hover);
+  color: var(--mono-text-primary);
+}
+
+/* Composer + button */
+.ComposerHiddenActions-module__toggle {
+  background: var(--mono-bg-chatlist);
+  color: var(--mono-icon);
+  outline: 1px solid var(--mono-border) !important;
+  outline-offset: -1px !important;
+  box-shadow: none !important;
+  transition: background-color var(--mono-transition-fast), color var(--mono-transition-fast);
+}
+
+.ComposerHiddenActions-module__toggle:hover {
+  background: var(--mono-bg-hover);
+  color: var(--mono-text-primary);
+}
+
+/* Send button (high-contrast monochrome active / subtle muted disabled) */
+.BrandSendButton-module__container,
+button.ComposeMessage-module__sendButton,
+.ComposeMessage-module__smsSend {
+  background: var(--mono-active) !important;
+  color: var(--mono-bg-main) !important;
+  box-shadow: none !important;
+  transition: opacity var(--mono-transition-fast), background-color var(--mono-transition-fast);
+}
+
+.BrandSendButton-module__container svg,
+button.ComposeMessage-module__sendButton svg {
+  color: var(--mono-bg-main) !important;
+}
+
+.BrandSendButton-module__container:hover:not(:disabled),
+button.ComposeMessage-module__sendButton:hover:not(:disabled) {
+  background: #e2e2e2 !important;
+}
+
+.BrandSendButton-module__container:disabled,
+button.ComposeMessage-module__sendButton:disabled {
+  background: var(--mono-bg-hover) !important;
+  color: var(--mono-text-muted) !important;
+  border: 1px solid var(--mono-border);
+  box-shadow: none !important;
+}
+
+.BrandSendButton-module__container:disabled svg,
+button.ComposeMessage-module__sendButton:disabled svg {
+  color: var(--mono-text-muted) !important;
+}
+
+/* General BrandInput fields */
+.BrandInput-module__container {
+  background: var(--mono-bg-chatlist);
+  border: 1px solid var(--mono-border);
+  border-radius: 8px;
+}
+
+.BrandInput-module__container .BrandInput-module__input {
+  color: var(--mono-text-primary);
+}
+
+.BrandInput-module__container .BrandInput-module__input::placeholder {
+  color: var(--mono-text-muted);
+}
+
+
+/* ============================================================================
+   8. SCROLLBARS (THIN & UNOBTRUSIVE)
+   ============================================================================ */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--mono-scrollbar-thumb) transparent;
+}
+
+.custom-scrollbars ::-webkit-scrollbar,
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbars ::-webkit-scrollbar-track,
+::-webkit-scrollbar-track {
+  background: var(--mono-scrollbar-track);
+}
+
+.custom-scrollbars ::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-thumb {
+  background-color: var(--mono-scrollbar-thumb);
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
+  min-height: 36px;
+  transition: background-color var(--mono-transition-fast);
+}
+
+.custom-scrollbars ::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--mono-scrollbar-thumb-hover);
+}
+
+.custom-scrollbars ::-webkit-scrollbar-button,
+::-webkit-scrollbar-button {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+.custom-scrollbars ::-webkit-scrollbar-corner,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+
+/* ============================================================================
+   9. MENUS, POPOVERS, TOOLTIPS, COMMAND PALETTE & MODALS
+   ============================================================================ */
+
+/* Context menus & popup menus */
+.menu-list,
+.ComposerHiddenActions-module__menu,
+.participants-list,
+.BrandPopover-module__popover,
+.TooltipButton-module__tooltip {
+  background: var(--mono-bg-chatlist) !important;
+  color: var(--mono-text-primary) !important;
+  border: 1px solid var(--mono-border) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+.menu-item {
+  border-radius: 5px;
+  color: var(--mono-text-primary);
+  font-size: 12px;
+  transition: background-color var(--mono-transition-fast);
+}
+
+.menu-item:hover:not(.disabled):not(.separator):not(.section-header) {
+  background: var(--mono-bg-hover);
+}
+
+.menu-item.selected {
+  background: var(--mono-bg-selected) !important;
+  color: var(--mono-text-primary) !important;
+}
+
+.menu-item.selected .hotkey,
+.menu-item.selected .sublabel,
+.menu-item.selected .AddNewAccounts-module__accountMenuRowIdentifier {
+  color: var(--mono-text-secondary) !important;
+}
+
+.menu-item .hotkey,
+.menu-item .sublabel {
+  color: var(--mono-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.menu-item.section-header {
+  color: var(--mono-text-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.menu-item.separator {
+  border-color: var(--mono-border) !important;
+}
+
+.menu-item .left-icon svg,
+.menu-item .check-column svg {
+  color: var(--mono-icon);
+}
+
+.menu-item.disabled {
+  color: var(--mono-text-muted);
+}
+
+/* Composer "+" action menu items */
+.ComposerHiddenActions-module__menuItem {
+  border-radius: 6px;
+  font-size: 12.5px;
+  color: var(--mono-text-primary);
+  transition: background-color var(--mono-transition-fast);
+}
+
+.ComposerHiddenActions-module__menuItem:hover:not(:disabled) {
+  background: var(--mono-bg-hover) !important;
+}
+
+.ComposerHiddenActions-module__icon {
+  background: var(--mono-bg-hover) !important;
+  color: var(--mono-icon) !important;
+  border: 1px solid var(--mono-border);
+  box-shadow: none !important;
+}
+
+.ComposerHiddenActions-module__shortcut {
+  color: var(--mono-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tooltips */
+.TooltipButton-module__tooltip {
+  font-size: 11.5px;
+  padding: 5px 9px;
+}
+
+.TooltipButton-module__hotkey span {
+  background: var(--mono-bg-hover);
+  border: 1px solid var(--mono-border);
+  color: var(--mono-icon);
+}
+
+/* Command Palette (Ctrl/Cmd + K) */
+.command-bar {
+  background: var(--mono-bg-sidebar) !important;
+  color: var(--mono-text-primary);
+  border: 1px solid var(--mono-border);
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+
+.command-bar header,
+.command-bar footer {
+  background: var(--mono-bg-chatlist);
+  color: var(--mono-text-secondary);
+  box-shadow: none;
+}
+
+.command-bar header {
+  border-bottom: 1px solid var(--mono-border);
+}
+
+.command-bar footer {
+  border-top: 1px solid var(--mono-border);
+}
+
+.command-bar .inputs input {
+  color: var(--mono-text-primary);
+  font-size: 13px;
+}
+
+.command-bar .inputs input::placeholder {
+  color: var(--mono-text-muted);
+}
+
+.command-bar .command:after {
+  border-radius: 6px !important;
+  transition: background-color var(--mono-transition-fast);
+}
+
+.command-bar .command:hover:not(.disabled):after {
+  background: var(--mono-bg-hover);
+}
+
+.command-bar .command.highlighted:after,
+.command-bar-window .command-bar-modal .command-bar .command.highlighted:after {
+  background: var(--mono-bg-selected) !important;
+}
+
+.command-bar .category {
+  color: var(--mono-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.command-bar .command .hotkey kbd,
+.command-bar .mode-switch-badge .hotkey kbd,
+.command-bar-window .command-bar-modal .command-bar .command .hotkey kbd {
+  background: var(--mono-bg-hover);
+  border: 1px solid var(--mono-border);
+  color: var(--mono-icon);
+  border-radius: 4px;
+}
+
+.command-bar footer button.btn-solid-primary {
+  background: var(--mono-active) !important;
+  color: var(--mono-bg-main) !important;
+}
+
+/* Dialogs & Confirmation Modals (explicit contrast for primary confirm) */
+.dialog-container {
+  background-color: rgba(0, 0, 0, 0.78);
+}
+
+.dialog-container .dialog {
+  background-color: var(--mono-bg-chatlist);
+  color: var(--mono-text-primary);
+  border: 1px solid var(--mono-border);
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.dialog-container button {
+  background-color: var(--mono-bg-hover);
+  color: var(--mono-text-primary);
+  border: 1px solid var(--mono-border);
+  border-radius: 6px;
+  transition: background-color var(--mono-transition-fast);
+}
+
+.dialog-container button:hover {
+  background-color: var(--mono-bg-selected);
+}
+
+.dialog-container button.confirm {
+  background-color: var(--mono-active) !important;
+  color: var(--mono-bg-main) !important;
+  border-color: var(--mono-active) !important;
+  font-weight: 600;
+}
+
+.dialog-container .warning-icon,
+.dialog-container .info-icon {
+  color: var(--mono-icon);
+}
+
+/* Login / Add Account, Poll, Autocomplete & Primary Control Contrast Safeguards */
+.subview-add-account .login-user-input .login-submit,
+.subview-add-account .login-user-input .login-submit:disabled,
+.PollCreator-module__sendButton,
+.bridge-name .bridge-type,
+.styled-inputs button.primary,
+.feedback-button button {
+  --brand-button-background: var(--mono-active);
+  --brand-button-foreground: var(--mono-bg-main);
+  background: var(--mono-active) !important;
+  color: var(--mono-bg-main) !important;
+}
+
+/* Composer @mention / :emoji: autocomplete selected row */
+.TextAreaAutocomplete-module__selected {
+  background: var(--mono-bg-selected) !important;
+  color: var(--mono-text-primary) !important;
+}
+
+/* Toggle switch: black knob on white active track, light grey knob when off */
+.Toggle-module__track {
+  background: var(--mono-bg-hover);
+  border: 1px solid var(--mono-border);
+}
+
+.Toggle-module__knob {
+  background: var(--mono-icon);
+  box-shadow: none !important;
+}
+
+.Toggle-module__input:checked + .Toggle-module__track {
+  background: var(--mono-active);
+  border-color: var(--mono-active);
+}
+
+.Toggle-module__input:checked + .Toggle-module__track .Toggle-module__knob {
+  background: var(--mono-bg-main) !important;
+  outline: none !important;
+}
+
+/* Preferences / Settings panes */
+.prefs-view-settings,
+.prefs-view {
+  background: var(--mono-bg-sidebar);
+}
+
+.prefs-view-settings .prefs-right-pane {
+  background: var(--mono-bg-main);
+  border-left: 1px solid var(--mono-border);
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.pref-option {
+  border-radius: 6px;
+  transition: background-color var(--mono-transition-fast);
+}
+
+.pref-option:hover {
+  background: var(--mono-bg-hover);
+}
+
+.pref-option.selected {
+  background: var(--mono-bg-selected);
+}
+
+/* Dropdown selects */
+.Dropdown-module__input.Dropdown-module__input {
+  border-radius: 6px;
+  color: var(--mono-text-primary);
+}
+
+.Dropdown-module__input.Dropdown-module__input option {
+  background: var(--mono-bg-chatlist);
+  color: var(--mono-text-primary);
+}
+
+
+/* ============================================================================
+   10. REDUCED MOTION SAFEGUARD
+   ============================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
