@@ -1716,30 +1716,293 @@ button.ComposeMessage-module__sendButton:disabled svg {
   outline: none !important;
 }
 
-/* Preferences / Settings panes */
+/* Preferences / Settings interface (scoped to Settings panes) */
 .prefs-view-settings,
 .prefs-view {
-  background: var(--mono-bg-sidebar);
+  --prefs-sidebar-bg: #171717;
+  --prefs-divider-primary: #454545;
+  --prefs-divider-secondary: #383838;
+  --prefs-icon-primary: #e0e0e0;
+  --prefs-icon-secondary: #b0b0b0;
+  --prefs-icon-muted: #858585;
+  --prefs-icon-active: #ffffff;
+  --prefs-icon-hover: #ffffff;
+  --prefs-icon-tile-bg: #262626;
+  --prefs-icon-tile-hover-bg: #303030;
+  --prefs-icon-tile-selected-bg: #383838;
+  background: var(--prefs-sidebar-bg);
 }
 
-.prefs-view-settings .prefs-right-pane {
-  background: var(--mono-bg-main);
-  border-left: 1px solid var(--mono-border);
-  border-radius: 0 !important;
-  box-shadow: none !important;
+/* Settings left sidebar container — balanced horizontal padding & clean edge separation */
+.prefs-view-settings .prefs-left-pane-container,
+.prefs-view .prefs-left-pane-container {
+  box-sizing: border-box;
+  width: 282px;
+  padding: 12px 10px 12px 16px;
+  background: var(--prefs-sidebar-bg);
+  border-right: 1px solid var(--prefs-divider-secondary);
 }
 
-.pref-option {
+.prefs-view .prefs-left-pane-heading {
+  margin-bottom: 10px;
+}
+
+.prefs-view .prefs-left-pane-heading h2 {
+  color: var(--mono-text-primary);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Settings search field aligned with sidebar items */
+.prefs-view .prefs-search-gutter {
+  padding: 0 2px 10px 0;
+}
+
+.prefs-view .prefs-search-input {
+  background: #202020;
+  border: 1px solid var(--prefs-divider-secondary);
+  border-radius: 8px;
+  padding: 7px 10px;
+  gap: 8px;
+  transition: background-color var(--mono-transition-fast), border-color var(--mono-transition-fast);
+}
+
+.prefs-view .prefs-search-input:focus-within {
+  background: #242424;
+  border-color: var(--prefs-divider-primary);
+}
+
+.prefs-view .prefs-search-input svg {
+  color: var(--prefs-icon-secondary);
+  transition: color var(--mono-transition-fast);
+}
+
+.prefs-view .prefs-search-input:focus-within svg {
+  color: var(--prefs-icon-primary);
+}
+
+.prefs-view .prefs-search-input input {
+  color: var(--mono-text-primary);
+  font-size: 12.5px;
+}
+
+.prefs-view .prefs-search-input input::placeholder {
+  color: var(--prefs-icon-muted);
+}
+
+.prefs-view .prefs-search-input .prefs-search-clear {
+  color: var(--prefs-icon-secondary);
+  transition: color var(--mono-transition-fast);
+}
+
+.prefs-view .prefs-search-input .prefs-search-clear:hover {
+  color: var(--prefs-icon-hover);
+}
+
+/* Settings sidebar navigation list */
+.prefs-view .prefs-left-pane {
+  padding-right: 2px;
+}
+
+.prefs-view .prefs-left-pane .pref-option {
+  box-sizing: border-box;
+  padding: 8px 10px;
   border-radius: 6px;
-  transition: background-color var(--mono-transition-fast);
+  color: var(--mono-text-primary);
+  transition: background-color var(--mono-transition-fast), color var(--mono-transition-fast);
 }
 
-.pref-option:hover {
+.prefs-view .prefs-left-pane .pref-option:hover {
   background: var(--mono-bg-hover);
 }
 
-.pref-option.selected {
+.prefs-view .prefs-left-pane .pref-option.selected {
   background: var(--mono-bg-selected);
+}
+
+/* Subtle, readable medium-dark grey dividers between Settings nav items */
+.prefs-view .prefs-left-pane .pref-option:after {
+  height: 1px;
+  background: var(--prefs-divider-secondary);
+  opacity: 1;
+  right: 10px;
+}
+
+.prefs-view .prefs-left-pane .pref-option.pref-option-profile:after {
+  background: var(--prefs-divider-primary);
+  left: 10px;
+  right: 10px;
+}
+
+.prefs-view .prefs-left-pane .pref-option:hover:after,
+.prefs-view .prefs-left-pane .pref-option:has(+ .pref-option:hover):after {
+  opacity: 0;
+}
+
+/* Account / Profile row spacing, avatar visibility & typography hierarchy */
+.prefs-view .prefs-left-pane .pref-option.pref-option-profile {
+  box-sizing: border-box;
+  padding: 10px;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.prefs-view .prefs-left-pane .pref-option.pref-option-profile .participant-img {
+  border: 1px solid var(--prefs-divider-primary);
+  box-sizing: border-box;
+  background: var(--prefs-icon-tile-bg);
+}
+
+.prefs-view .prefs-left-pane .pref-option.pref-option-profile .DefaultAvatar-module__circle {
+  background: #2b2b2b !important;
+  color: var(--prefs-icon-active) !important;
+  border: 1px solid var(--prefs-divider-primary);
+}
+
+.prefs-view .prefs-left-pane .pref-option.pref-option-profile .pref-option-title {
+  color: var(--mono-text-primary);
+  font-weight: 600;
+}
+
+.prefs-view .prefs-left-pane .pref-option.pref-option-profile .pref-option-subtitle {
+  color: var(--mono-text-secondary);
+}
+
+.prefs-view .prefs-left-pane .pref-account-pill.PlusPill-module__free {
+  background: var(--prefs-icon-tile-bg);
+  color: var(--prefs-icon-secondary);
+  border: 1px solid var(--prefs-divider-secondary);
+}
+
+/* Navigation icon-to-label alignment & high-contrast monochrome icon tiles
+ * Note: !important is required on background-color & color to override React's
+ * inline style={{ backgroundColor, color: "white" }} on .pref-icon / .suggestion-icon. */
+.prefs-view .prefs-left-pane .pref-option .pref-option-info {
+  gap: 10px;
+  min-width: 0;
+}
+
+.prefs-view .prefs-left-pane .pref-option .pref-option-info > span:first-child {
+  margin-right: 0;
+}
+
+.prefs-view .prefs-left-pane .pref-option .pref-title {
+  color: var(--prefs-icon-primary);
+  font-size: 13px;
+  font-weight: 400;
+  transition: color var(--mono-transition-fast);
+}
+
+.prefs-view .prefs-left-pane .pref-option:hover .pref-title {
+  color: var(--mono-text-primary);
+}
+
+.prefs-view .prefs-left-pane .pref-option.selected .pref-title {
+  color: var(--mono-text-primary);
+  font-weight: 500;
+}
+
+.prefs-view .prefs-left-pane .pref-option .pref-icon,
+.prefs-view .prefs-search-suggestions .suggestion-row .suggestion-icon {
+  background-color: var(--prefs-icon-tile-bg) !important;
+  color: var(--prefs-icon-primary) !important;
+  border: 1px solid var(--prefs-divider-secondary);
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  transition: background-color var(--mono-transition-fast),
+    border-color var(--mono-transition-fast),
+    color var(--mono-transition-fast);
+}
+
+.prefs-view .prefs-left-pane .pref-option .pref-icon svg,
+.prefs-view .prefs-search-suggestions .suggestion-row .suggestion-icon svg {
+  color: inherit;
+  width: 14px;
+  height: 14px;
+}
+
+.prefs-view .prefs-left-pane .pref-option:hover .pref-icon,
+.prefs-view .prefs-search-suggestions .suggestion-row:hover .suggestion-icon {
+  background-color: var(--prefs-icon-tile-hover-bg) !important;
+  border-color: var(--prefs-divider-primary);
+  color: var(--prefs-icon-hover) !important;
+}
+
+.prefs-view .prefs-left-pane .pref-option.selected .pref-icon,
+.prefs-view .prefs-search-suggestions .suggestion-row.selected .suggestion-icon {
+  background-color: var(--prefs-icon-tile-selected-bg) !important;
+  border-color: #555555;
+  color: var(--prefs-icon-active) !important;
+}
+
+/* Settings count / beta / labs tags */
+.prefs-view .prefs-left-pane .pref-option .tag {
+  background: var(--prefs-icon-tile-bg);
+  color: var(--prefs-icon-secondary);
+  border: 1px solid var(--prefs-divider-secondary);
+  padding: 0 6px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.prefs-view .prefs-left-pane .pref-option.selected .tag {
+  background: var(--prefs-icon-tile-selected-bg);
+  color: var(--prefs-icon-primary);
+  border-color: var(--prefs-divider-primary);
+}
+
+/* Settings search suggestions dropdown & search results */
+.prefs-view .prefs-search-suggestions {
+  background: var(--prefs-sidebar-bg);
+  border: 1px solid var(--prefs-divider-primary);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.prefs-view .prefs-search-suggestions .suggestion-row:hover {
+  background: var(--mono-bg-hover);
+}
+
+.prefs-view .prefs-search-suggestions .suggestion-row.selected {
+  background: var(--mono-bg-selected);
+}
+
+.prefs-view .pref-search-results .search-result-item {
+  border-radius: 6px;
+}
+
+.prefs-view .pref-search-results .search-result-item:hover {
+  background: var(--mono-bg-hover);
+}
+
+.prefs-view .pref-search-results .search-result-item.selected {
+  background: var(--mono-bg-selected);
+}
+
+.prefs-view .pref-search-results .search-result-item.selected .search-result-label {
+  color: var(--mono-text-secondary);
+}
+
+.prefs-view .pref-search-results .search-result-item.selected .search-result-label mark {
+  color: var(--mono-text-primary);
+  font-weight: 600;
+}
+
+/* Settings right content pane */
+.prefs-view-settings .prefs-right-pane,
+.prefs-view .prefs-right-pane {
+  background: var(--mono-bg-main);
+  border-left: 1px solid var(--prefs-divider-secondary);
+  border-radius: 0;
+  box-shadow: none;
+  filter: none;
+}
+
+.prefs-view .subview-prefs-about .pref-option:not(:last-child) {
+  border-bottom-color: var(--prefs-divider-secondary);
 }
 
 /* Dropdown selects */
